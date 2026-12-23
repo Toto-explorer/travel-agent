@@ -30,12 +30,14 @@ def build_tools(request: TripRequest, result: dict) -> list:
         return json.dumps(search.search_flights(
             origin, destination, request.flight_priority, request.max_stops))
 
-    @tool
-    def search_hotels(city: str, min_stars: int = 1, max_price: int = 100000,
-                      sort_by: str = "value") -> str:
+        @tool
+    def search_hotels(city: str, min_stars: int | None = None,
+                      max_price: int | None = None,
+                      sort_by: str | None = None) -> str:
         """Find hotels. sort_by is 'cheapest', 'highest_rated' or 'value'."""
         return json.dumps(search.search_hotels(
-            city, min_stars, max_price, sort_by=sort_by)[:5])
+            city, min_stars or 1, max_price or 100000,
+            sort_by=sort_by or "value")[:5])
 
     @tool
     def search_places(city: str) -> str:
